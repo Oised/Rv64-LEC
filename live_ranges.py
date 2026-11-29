@@ -54,7 +54,7 @@ def build_live_ranges(cfg, points):
     for block in cfg.blocks.values(): # Para cada bloco básico, se um vreg é vivo no final do bloco e no início do próximo bloco, ele é vivo.
         last_index = block.stop - 1
 
-        for successor_id in block.sucessors: # Para cada bloco sucessor, se um vreg é vivo no final do bloco e no início do próximo bloco, ele é vivo.
+        for successor_id in block.successors: # Para cada bloco sucessor, se um vreg é vivo no final do bloco e no início do próximo bloco, ele é vivo.
             successor = cfg.blocks[successor_id]
             common = (
                 points.after[last_index] 
