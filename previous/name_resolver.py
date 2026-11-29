@@ -88,6 +88,10 @@ class NameResolver:
                 f"função {function.name!r} já declarada",
                 function,
             )
+            # CORREÇÃO DE ERRO ENCONTRADO NA ENTREGA DA Análise Semântica 1:
+            # A duplicata recebe o próprio símbolo, mas NÃO entra na tabela global:
+            # as chamadas continuam resolvendo para a primeira declaração.
+            function.metadata["symbol"] = symbol
             return
 
         self.functions[function.name] = symbol

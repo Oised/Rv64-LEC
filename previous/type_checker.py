@@ -277,15 +277,22 @@ def check_types(program: Program) -> None:
                     )
             else:
                 actual_type = infer_type(statement.value, diagnostics)
-                if (
-                    actual_type is not TypeName.VOID
-                    and actual_type is not return_type
-                ):
-                    error(
-                        SemanticErrorKind.RETURN_MISMATCH,
-                        "tipo do valor de retorno incompatível com a função",
-                        statement.value,
-                    )
+                # CORREÇÃO DE ERRO ENCONTRADO NA ENTREGA DA Análise Semântica 1:
+                # VOID aqui significa "tipo desconhecido" (erro já reportado na expressão)
+                if actual_type is not TypeName.VOID:
+                    if return_type is TypeName.VOID:
+                        # função void não pode retornar valor: o erro é do return em si
+                        error(
+                            SemanticErrorKind.RETURN_MISMATCH,
+                            "função void não pode retornar um valor",
+                            statement,
+                        )
+                    elif actual_type is not return_type:
+                        error(
+                            SemanticErrorKind.RETURN_MISMATCH,
+                            "tipo do valor de retorno incompatível com a função",
+                            statement.value,
+                        )
 
         elif isinstance(statement, PrintStmt): # Verifica se a declaração é uma declaração de impressão (print)
             for item in statement.items: # itera sobre os itens a serem impressos e infere o tipo de cada item
